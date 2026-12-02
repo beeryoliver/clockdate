@@ -29,7 +29,7 @@ Print the time of day and the calendar date
 
 Oliver Beery
 
-Version 1.0.0\quad\date{2026-12-01}
+Version 1.0.0\quad\date{2026-12-02}
 
 \pdfbookmark[1]{Contents}{contents}
 \tableofcontents
@@ -234,7 +234,9 @@ Set the \pkg{clockdate} keys using \cs{clockdatesetup} (\S\ref{sec:cmds}).
 \begin{codedoc}{redefine-date, \date, \Date}
   At the \hook{begindocument} hook:
   \begin{itemize}
-    \item Redefines \cs{date} as equivalent to \cs{calendardate}.
+    \item
+    Redefines \cs{date} as equivalent to \cs{calendardate}.
+    (The previous definition of \cs{date} can still be used in the preamble.)
     \item
     Defines \cs{Date} as equivalent to \cs{Calendardate}, even if \cs{Date} is
     already defined.
