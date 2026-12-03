@@ -29,7 +29,7 @@ Print the time of day and the calendar date
 
 Oliver Beery
 
-Version 1.0.0\quad\date{2026-12-02}
+Version 1.0.0\quad\date{2026-12-03}
 
 \pdfbookmark[1]{Contents}{contents}
 \tableofcontents
@@ -217,13 +217,9 @@ Set the \pkg{clockdate} keys using \cs{clockdatesetup} (\S\ref{sec:cmds}).
 \label{subsec:preamblekeys}
 
 \begin{codedoc}{define-hour-minute, \hour, \minute}
-  At the \hook{begindocument} hook:
-  \begin{itemize}
-    \item
-    Defines \cs{hour} and \cs{minute} as count registers that store the current
-    hour and minute, even if \cs{hour} or \cs{minute} are already defined.
-    \item Issues a warning if \cs{hour} or \cs{minute} are already defined.
-  \end{itemize}
+  Defines \cs{hour} and \cs{minute} as count registers that store the current
+  hour and minute, even if \cs{hour} or \cs{minute} are already defined.
+  Issues a warning if \cs{hour} or \cs{minute} are already defined.
   This key can only be set in the preamble.
   \begin{codedemo}
     \clock{\hour}\\
@@ -232,16 +228,12 @@ Set the \pkg{clockdate} keys using \cs{clockdatesetup} (\S\ref{sec:cmds}).
 \end{codedoc}
 
 \begin{codedoc}{redefine-date, \date, \Date}
-  At the \hook{begindocument} hook:
-  \begin{itemize}
-    \item
-    Redefines \cs{date} as equivalent to \cs{calendardate}.
-    (The previous definition of \cs{date} can still be used in the preamble.)
-    \item
-    Defines \cs{Date} as equivalent to \cs{Calendardate}, even if \cs{Date} is
-    already defined.
-    \item Issues a warning if \cs{Date} is already defined.
-  \end{itemize}
+  Redefines \cs{date} as equivalent to \cs{calendardate}.
+  Defines \cs{Date} as equivalent to \cs{Calendardate}, even if \cs{Date} is
+  already defined.
+  Issues a warning if \cs{Date} is already defined.
+  \cs{date} is redefined at the \hook{begindocument} hook so that its previous
+  definition remains usable in the preamble.
   This key can only be set in the preamble.
   \begin{codedemo}
     \calendardate{1920-8-26}\\

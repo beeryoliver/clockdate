@@ -7,7 +7,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{clockdate}{2026-11-19}{1.0.0}
+\ProvidesExplPackage{clockdate}{2026-12-03}{1.0.0}
   {Print the time of day and the calendar date}
 
 \msg_new:nnn { clockdate } { l3kernel }
@@ -163,58 +163,6 @@
 \hook_disable_generic:n { cmd / Calendardate / after }
 \hook_new:n { clockdate / clock }
 \hook_new:n { clockdate / date }
-\hook_gput_code:nnn { begindocument } { clockdate }
-  {
-    \bool_if:NT \g__clockdate_define_hour_minute_bool
-      {
-        \cs_if_exist:NT \hour
-          {
-            \msg_warning:nnnn { clockdate } { cmd-already-defined }
-              { define-hour-minute } { hour }
-          }
-        \cs_if_exist:NT \minute
-          {
-            \msg_warning:nnnn { clockdate } { cmd-already-defined }
-              { define-hour-minute } { minute }
-          }
-        \cs_undefine:N \hour
-        \cs_undefine:N \minute
-        \int_new:N \hour
-        \int_new:N \minute
-        \int_set_eq:NN \hour \c_sys_hour_int
-        \int_set_eq:NN \minute \c_sys_minute_int
-      }
-    \bool_if:NT \g__clockdate_redefine_date_bool
-      {
-        \DeclareDocumentCommand \date { o m }
-          {
-            \mode_if_math:TF
-              { \msg_error:nnn { clockdate } { math-mode-invalid } { date } }
-              {
-                \IfNoValueTF {#1}
-                  { \__clockdate_date:n {#2} }
-                  { \__clockdate_date:nn {#1} {#2} }
-              }
-          }
-        \cs_if_exist:NT \Date
-          {
-            \msg_warning:nnnn { clockdate } { cmd-already-defined }
-              { redefine-date } { Date }
-          }
-        \DeclareDocumentCommand \Date { o m }
-          {
-            \mode_if_math:TF
-              { \msg_error:nnn { clockdate } { math-mode-invalid } { Date } }
-              {
-                \IfNoValueTF {#1}
-                  { \__clockdate_date_capitalize_first:n {#2} }
-                  { \__clockdate_date_capitalize_first:nn {#1} {#2} }
-              }
-          }
-        \hook_disable_generic:n { cmd / date / after }
-        \hook_disable_generic:n { cmd / Date / after }
-      }
-  }
 
 % \clock
 
@@ -1299,8 +1247,58 @@
 % Define keys
 
 \prop_new:N \l_clockdate_load_prop
-\bool_new:N \g__clockdate_define_hour_minute_bool
-\bool_new:N \g__clockdate_redefine_date_bool
+\cs_new_protected:Npn \__clockdate_keys_define_hour_minute:
+  {
+    \cs_if_exist:NT \hour
+      {
+        \msg_warning:nnnn { clockdate } { cmd-already-defined }
+          { define-hour-minute } { hour }
+      }
+    \cs_if_exist:NT \minute
+      {
+        \msg_warning:nnnn { clockdate } { cmd-already-defined }
+          { define-hour-minute } { minute }
+      }
+    \cs_undefine:N \hour
+    \cs_undefine:N \minute
+    \int_new:N \hour
+    \int_new:N \minute
+    \int_set_eq:NN \hour \c_sys_hour_int
+    \int_set_eq:NN \minute \c_sys_minute_int
+  }
+\cs_new_protected:Npn \__clockdate_keys_redefine_date:
+  {
+    \hook_gput_code:nnn { begindocument } { clockdate }
+      {
+        \DeclareDocumentCommand \date { o m }
+          {
+            \mode_if_math:TF
+              { \msg_error:nnn { clockdate } { math-mode-invalid } { date } }
+              {
+                \IfNoValueTF {##1}
+                  { \__clockdate_date:n {##2} }
+                  { \__clockdate_date:nn {##1} {##2} }
+              }
+          }
+      }
+    \cs_if_exist:NT \Date
+      {
+        \msg_warning:nnnn { clockdate } { cmd-already-defined }
+          { redefine-date } { Date }
+      }
+    \DeclareDocumentCommand \Date { o m }
+      {
+        \mode_if_math:TF
+          { \msg_error:nnn { clockdate } { math-mode-invalid } { Date } }
+          {
+            \IfNoValueTF {##1}
+              { \__clockdate_date_capitalize_first:n {##2} }
+              { \__clockdate_date_capitalize_first:nn {##1} {##2} }
+          }
+      }
+    \hook_disable_generic:n { cmd / date / after }
+    \hook_disable_generic:n { cmd / Date / after }
+  }
 
 \str_new:N \l_clockdate_clock_str
 \str_new:N \l_clockdate_hour_str
@@ -1329,13 +1327,11 @@
         }
     , load .value_required:n = true
 
-    , define-hour-minute .code:n =
-        { \bool_gset_true:N \g__clockdate_define_hour_minute_bool }
+    , define-hour-minute .code:n = \__clockdate_keys_define_hour_minute:
     , define-hour-minute .value_forbidden:n = true
     , define-hour-minute .usage:n = preamble
 
-    , redefine-date .code:n =
-        { \bool_gset_true:N \g__clockdate_redefine_date_bool }
+    , redefine-date .code:n = \__clockdate_keys_redefine_date:
     , redefine-date .value_forbidden:n = true
     , redefine-date .usage:n = preamble
 
@@ -1550,7 +1546,7 @@
 
 \msg_new:nnn { clockdate } { cmd-already-defined }
   {
-    '\iow_char:N \\ #2'~ already~ defined. \\
+    '\iow_char:N \\ #2'~ already~ defined~ \msg_line_context:. \\
     '\iow_char:N \\ #2'~ has~ been~ redefined~ by~ the~ key~ '#1'.
   }
 \msg_new:nnn { clockdate } { math-mode-invalid }
