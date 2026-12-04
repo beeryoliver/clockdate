@@ -1554,14 +1554,7 @@
 \msg_new:nnn { clockdate } { clockdatesetup-misused }
   {
     '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ inside~
-    \iow_char:N \\ clock,~ \iow_char:N \\ calendardate,~
-    \bool_if:NTF \g__clockdate_redefine_date_bool
-      {
-        \iow_char:N \\ Calendardate,~ \iow_char:N \\ date,~ and~
-        \iow_char:N \\ Date~
-      }
-      { and~ \iow_char:N \\ Calendardate~ }
-    \msg_line_context:.
+    \iow_char:N \\ clock~ and~ \iow_char:N \\ calendardate~ \msg_line_context:.
   }
 \msg_new:nnn { clockdate } { load-invalid }
   {
