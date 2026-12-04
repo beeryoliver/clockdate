@@ -1228,38 +1228,6 @@
 % Define keys
 
 \prop_new:N \l_clockdate_load_prop
-\cs_new_protected:Npn \__clockdate_keys_define_hour_minute:
-  {
-    \cs_if_exist:NT \hour
-      {
-        \msg_warning:nnnn { clockdate } { cmd-already-defined }
-          { define-hour-minute } { hour }
-      }
-    \cs_if_exist:NT \minute
-      {
-        \msg_warning:nnnn { clockdate } { cmd-already-defined }
-          { define-hour-minute } { minute }
-      }
-    \cs_undefine:N \hour
-    \cs_undefine:N \minute
-    \int_new:N \hour
-    \int_new:N \minute
-    \int_set_eq:NN \hour \c_sys_hour_int
-    \int_set_eq:NN \minute \c_sys_minute_int
-  }
-\cs_new_protected:Npn \__clockdate_keys_redefine_date:
-  {
-    \hook_gput_code:nnn { begindocument } { clockdate }
-      { \DeclareCommandCopy \date \calendardate }
-    \cs_if_exist:NT \Date
-      {
-        \msg_warning:nnnn { clockdate } { cmd-already-defined }
-          { redefine-date } { Date }
-      }
-    \DeclareCommandCopy \Date \Calendardate
-    \hook_disable_generic:n { cmd / date / after }
-    \hook_disable_generic:n { cmd / Date / after }
-  }
 
 \str_new:N \l_clockdate_clock_str
 \str_new:N \l_clockdate_hour_str
@@ -1288,11 +1256,41 @@
         }
     , load .value_required:n = true
 
-    , define-hour-minute .code:n = \__clockdate_keys_define_hour_minute:
+    , define-hour-minute .code:n =
+        {
+          \cs_if_exist:NT \hour
+            {
+              \msg_warning:nnnn { clockdate } { cmd-already-defined }
+                { define-hour-minute } { hour }
+            }
+          \cs_if_exist:NT \minute
+            {
+              \msg_warning:nnnn { clockdate } { cmd-already-defined }
+                { define-hour-minute } { minute }
+            }
+          \cs_undefine:N \hour
+          \cs_undefine:N \minute
+          \int_new:N \hour
+          \int_new:N \minute
+          \int_set_eq:NN \hour \c_sys_hour_int
+          \int_set_eq:NN \minute \c_sys_minute_int
+        }
     , define-hour-minute .value_forbidden:n = true
     , define-hour-minute .usage:n = preamble
 
-    , redefine-date .code:n = \__clockdate_keys_redefine_date:
+    , redefine-date .code:n =
+        {
+          \hook_gput_code:nnn { begindocument } { clockdate }
+            { \DeclareCommandCopy \date \calendardate }
+          \cs_if_exist:NT \Date
+            {
+              \msg_warning:nnnn { clockdate } { cmd-already-defined }
+                { redefine-date } { Date }
+            }
+          \DeclareCommandCopy \Date \Calendardate
+          \hook_disable_generic:n { cmd / date / after }
+          \hook_disable_generic:n { cmd / Date / after }
+        }
     , redefine-date .value_forbidden:n = true
     , redefine-date .usage:n = preamble
 
