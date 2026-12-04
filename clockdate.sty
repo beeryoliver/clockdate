@@ -1413,14 +1413,16 @@
   }
 \cs_set:Npn \__clockdate_tmp:n #1
   {
-    , #1-pair-separator .tl_set:c = { l_clockdate_#1_pair_separator_tl }
+    , #1-pair-separator .tl_set:N =
+        \exp_not:c { l_clockdate_#1_pair_separator_tl }
     , #1-pair-separator .value_required:n = true
 
-    , #1-nonfinal-separator .tl_set:c =
-        { l_clockdate_#1_nonfinal_separator_tl }
+    , #1-nonfinal-separator .tl_set:N =
+        \exp_not:c { l_clockdate_#1_nonfinal_separator_tl }
     , #1-nonfinal-separator .value_required:n = true
 
-    , #1-final-separator .tl_set:c = { l_clockdate_#1_final_separator_tl }
+    , #1-final-separator .tl_set:N =
+        \exp_not:c { l_clockdate_#1_final_separator_tl }
     , #1-final-separator .value_required:n = true
 
     , #1-separator .code:n =
@@ -1431,7 +1433,8 @@
         }
     , #1-separator .value_required:n = true
 
-    , #1-range-separator .tl_set:c = { l_clockdate_#1_range_separator_tl }
+    , #1-range-separator .tl_set:N =
+        \exp_not:c { l_clockdate_#1_range_separator_tl }
     , #1-range-separator .value_required:n = true
   }
 \keys_define:ne { clockdate }
