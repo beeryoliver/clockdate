@@ -176,17 +176,17 @@
           { \__clockdate_clock:nn {#1} {#2} }
       }
   }
+\cs_new_protected:Npn \__clockdate_clock:n #1
+  {
+    \__clockdate_begin:
+      \__clockdate_clock_parse:n {#1}
+    \__clockdate_end:
+  }
 \cs_new_protected:Npn \__clockdate_clock:nn #1#2
   {
     \__clockdate_begin:
       \keys_set:nn { clockdate } {#1}
       \__clockdate_clock_parse:n {#2}
-    \__clockdate_end:
-  }
-\cs_new_protected:Npn \__clockdate_clock:n #1
-  {
-    \__clockdate_begin:
-      \__clockdate_clock_parse:n {#1}
     \__clockdate_end:
   }
 \cs_new_protected:Npn \__clockdate_clock_parse:n #1
@@ -562,20 +562,9 @@
   }
 \NewDocumentCommand \Calendardate { o m }
   {
-    \mode_if_math:TF
-      { \msg_error:nnn { clockdate } { math-mode-invalid } { Calendardate } }
-      {
-        \IfNoValueTF {#1}
-          { \__clockdate_date_capitalize_first:n {#2} }
-          { \__clockdate_date_capitalize_first:nn {#1} {#2} }
-      }
-  }
-\cs_new_protected:Npn \__clockdate_date:nn #1#2
-  {
-    \__clockdate_begin:
-      \keys_set:nn { clockdate } {#1}
-      \__clockdate_date_parse:n {#2}
-    \__clockdate_end:
+    \IfNoValueTF {#1}
+      { \calendardate [ capitalize-first = true ] {#2} }
+      { \calendardate [ #1 , capitalize-first = true ] {#2} }
   }
 \cs_new_protected:Npn \__clockdate_date:n #1
   {
@@ -583,19 +572,11 @@
       \__clockdate_date_parse:n {#1}
     \__clockdate_end:
   }
-\cs_new_protected:Npn \__clockdate_date_capitalize_first:nn #1#2
+\cs_new_protected:Npn \__clockdate_date:nn #1#2
   {
     \__clockdate_begin:
       \keys_set:nn { clockdate } {#1}
-      \bool_set_true:N \l_clockdate_capitalize_first_bool
       \__clockdate_date_parse:n {#2}
-    \__clockdate_end:
-  }
-\cs_new_protected:Npn \__clockdate_date_capitalize_first:n #1
-  {
-    \__clockdate_begin:
-      \bool_set_true:N \l_clockdate_capitalize_first_bool
-      \__clockdate_date_parse:n {#1}
     \__clockdate_end:
   }
 \cs_new_protected:Npn \__clockdate_date_parse:n #1
@@ -1269,33 +1250,13 @@
 \cs_new_protected:Npn \__clockdate_keys_redefine_date:
   {
     \hook_gput_code:nnn { begindocument } { clockdate }
-      {
-        \DeclareDocumentCommand \date { o m }
-          {
-            \mode_if_math:TF
-              { \msg_error:nnn { clockdate } { math-mode-invalid } { date } }
-              {
-                \IfNoValueTF {##1}
-                  { \__clockdate_date:n {##2} }
-                  { \__clockdate_date:nn {##1} {##2} }
-              }
-          }
-      }
+      { \DeclareCommandCopy \date \calendardate }
     \cs_if_exist:NT \Date
       {
         \msg_warning:nnnn { clockdate } { cmd-already-defined }
           { redefine-date } { Date }
       }
-    \DeclareDocumentCommand \Date { o m }
-      {
-        \mode_if_math:TF
-          { \msg_error:nnn { clockdate } { math-mode-invalid } { Date } }
-          {
-            \IfNoValueTF {##1}
-              { \__clockdate_date_capitalize_first:n {##2} }
-              { \__clockdate_date_capitalize_first:nn {##1} {##2} }
-          }
-      }
+    \DeclareCommandCopy \Date \Calendardate
     \hook_disable_generic:n { cmd / date / after }
     \hook_disable_generic:n { cmd / Date / after }
   }
