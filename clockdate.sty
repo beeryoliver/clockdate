@@ -1506,11 +1506,6 @@
 
 % Messages
 
-\msg_new:nnn { clockdate } { cmd-already-defined }
-  {
-    '\iow_char:N \\ #2'~ already~ defined~ \msg_line_context:. \\
-    '\iow_char:N \\ #2'~ has~ been~ redefined~ by~ the~ key~ '#1'.
-  }
 \msg_new:nnn { clockdate } { math-mode-invalid }
   { '\iow_char:N \\ #1'~ invalid~ in~ math~ mode~ \msg_line_context:. }
 \msg_new:nnn { clockdate } { clockdatesetup-misused }
@@ -1523,6 +1518,11 @@
     Invalid~ value~ '#1'~ \msg_line_context:. \\
     The~ value~ of~ the~ key~ 'load'~ must~ be~ a~ key~ in~
     \iow_char:N \\ l_clockdate_load_prop.
+  }
+\msg_new:nnn { clockdate } { cmd-already-defined }
+  {
+    '\iow_char:N \\ #2'~ already~ defined~ \msg_line_context:. \\
+    '\iow_char:N \\ #2'~ has~ been~ redefined~ by~ the~ key~ '#1'.
   }
 % Messages used in \clock.
 \msg_new:nnn { clockdate } { clock-invalid }
