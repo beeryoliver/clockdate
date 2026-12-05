@@ -7,7 +7,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{clockdate}{2026-12-03}{1.0.0}
+\ProvidesExplPackage{clockdate}{2026-12-04}{1.0.0}
   {Print the time of day and the calendar date}
 
 \msg_new:nnn { clockdate } { l3kernel }
@@ -1287,7 +1287,12 @@
               \msg_warning:nnnn { clockdate } { cmd-already-defined }
                 { redefine-date } { Date }
             }
-          \DeclareCommandCopy \Date \Calendardate
+          \DeclareDocumentCommand \Date { o m }
+            {
+              \IfNoValueTF {##1}
+                { \date [ capitalize-first = true ] {##2} }
+                { \date [ ##1 , capitalize-first = true ] {##2} }
+            }
           \hook_disable_generic:n { cmd / date / after }
           \hook_disable_generic:n { cmd / Date / after }
         }
