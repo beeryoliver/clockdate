@@ -7,7 +7,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{clockdate}{2026-12-04}{1.0.0}
+\ProvidesExplPackage{clockdate}{2026-12-05}{1.0.0}
   {Print the time of day and the calendar date}
 
 \msg_new:nnn { clockdate } { l3kernel }
@@ -562,9 +562,13 @@
   }
 \NewDocumentCommand \Calendardate { o m }
   {
-    \IfNoValueTF {#1}
-      { \calendardate [ capitalize-first = true ] {#2} }
-      { \calendardate [ #1 , capitalize-first = true ] {#2} }
+    \mode_if_math:TF
+      { \msg_error:nnn { clockdate } { math-mode-invalid } { Calendardate } }
+      {
+        \IfNoValueTF {#1}
+          { \__clockdate_date_capitalize_first:n {#2} }
+          { \__clockdate_date_capitalize_first:nn {#1} {#2} }
+      }
   }
 \cs_new_protected:Npn \__clockdate_date:n #1
   {
@@ -576,6 +580,21 @@
   {
     \__clockdate_begin:
       \keys_set:nn { clockdate } {#1}
+      \__clockdate_date_parse:n {#2}
+    \__clockdate_end:
+  }
+\cs_new_protected:Npn \__clockdate_date_capitalize_first:n #1
+  {
+    \__clockdate_begin:
+      \bool_set_true:N \l_clockdate_capitalize_first_bool
+      \__clockdate_date_parse:n {#1}
+    \__clockdate_end:
+  }
+\cs_new_protected:Npn \__clockdate_date_capitalize_first:nn #1#2
+  {
+    \__clockdate_begin:
+      \keys_set:nn { clockdate } {#1}
+      \bool_set_true:N \l_clockdate_capitalize_first_bool
       \__clockdate_date_parse:n {#2}
     \__clockdate_end:
   }
@@ -1228,6 +1247,46 @@
 % Define keys
 
 \prop_new:N \l_clockdate_load_prop
+\cs_new_protected:Npn \__clockdate_keys_redefine_date:
+  {
+    \hook_gput_code:nnn { begindocument } { clockdate }
+      {
+        \DeclareDocumentCommand \date { o m }
+          {
+            \mode_if_math:TF
+              { \msg_error:nnn { clockdate } { math-mode-invalid } { date } }
+              {
+                \IfNoValueTF {##1}
+                  { \__clockdate_date:n {##2} }
+                  { \__clockdate_date:nn {##1} {##2} }
+              }
+          }
+      }
+    \cs_if_exist:NT \Date
+      {
+        \msg_warning:nnnn { clockdate } { cmd-already-defined }
+          { redefine-date } { Date }
+      }
+    \DeclareDocumentCommand \Date { o m }
+      {
+        \mode_if_math:TF
+          { \msg_error:nnn { clockdate } { math-mode-invalid } { Date } }
+          {
+            \IfNoValueTF {##1}
+              { \__clockdate_date_capitalize_first:n {##2} }
+              { \__clockdate_date_capitalize_first:nn {##1} {##2} }
+          }
+      }
+    \hook_disable_generic:n { cmd / date / after }
+    \hook_disable_generic:n { cmd / Date / after }
+    \msg_set:nnn { clockdate } { clockdatesetup-misused }
+      {
+        '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ inside~
+        \iow_char:N \\ clock,~ \iow_char:N \\ calendardate,~
+        \iow_char:N \\ Calendardate,~ \iow_char:N \\ date,~ or~
+        \iow_char:N \\ Date~ \msg_line_context:.
+      }
+  }
 
 \str_new:N \l_clockdate_clock_str
 \str_new:N \l_clockdate_hour_str
@@ -1278,24 +1337,7 @@
     , define-hour-minute .value_forbidden:n = true
     , define-hour-minute .usage:n = preamble
 
-    , redefine-date .code:n =
-        {
-          \hook_gput_code:nnn { begindocument } { clockdate }
-            { \DeclareCommandCopy \date \calendardate }
-          \cs_if_exist:NT \Date
-            {
-              \msg_warning:nnnn { clockdate } { cmd-already-defined }
-                { redefine-date } { Date }
-            }
-          \DeclareDocumentCommand \Date { o m }
-            {
-              \IfNoValueTF {##1}
-                { \date [ capitalize-first = true ] {##2} }
-                { \date [ ##1 , capitalize-first = true ] {##2} }
-            }
-          \hook_disable_generic:n { cmd / date / after }
-          \hook_disable_generic:n { cmd / Date / after }
-        }
+    , redefine-date .code:n = \__clockdate_keys_redefine_date:
     , redefine-date .value_forbidden:n = true
     , redefine-date .usage:n = preamble
 
@@ -1516,7 +1558,8 @@
 \msg_new:nnn { clockdate } { clockdatesetup-misused }
   {
     '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ inside~
-    \iow_char:N \\ clock~ or~ \iow_char:N \\ calendardate~ \msg_line_context:.
+    \iow_char:N \\ clock,~ \iow_char:N \\ calendardate,~ or~
+    \iow_char:N \\ Calendardate~ \msg_line_context:.
   }
 \msg_new:nnn { clockdate } { load-invalid }
   {
