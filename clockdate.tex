@@ -29,7 +29,7 @@ Print the time of day and the calendar date
 
 Oliver Beery
 
-Version 1.0.0\quad\date{2026-12-05}
+Version 1.0.0\quad\date{2026-12-8}
 
 \pdfbookmark[1]{Contents}{contents}
 \tableofcontents
@@ -94,7 +94,7 @@ This section documents the commands provided by the \pkg{clockdate} package.
     \cs{clock} \oarg{key-value list} \marg{clock(s)}
   \end{syntax}
   Prints the time of day specified by \meta{clock(s)}.
-  \meta{clock(s)} must take any of the following forms:
+  \meta{clock(s)} must match any of the following:
   \begin{itemize}
     \item a single clock \meta{clock}
     \item a clock range \meta{clock_1}|--|\meta{clock_2}
@@ -102,7 +102,7 @@ This section documents the commands provided by the \pkg{clockdate} package.
     a comma-separated list where each item is a single clock or a clock range
   \end{itemize}
 
-  \meta{clock} must take any of the following forms:
+  \meta{clock} must match any of the following:
   \begin{itemize}
     \item \meta{hour}
     \item \meta{hour}|:|\meta{minute}
@@ -141,7 +141,7 @@ This section documents the commands provided by the \pkg{clockdate} package.
     \cs{calendardate} \oarg{key-value list} \marg{date(s)}
   \end{syntax}
   Prints the calendar date specified by \meta{date(s)}.
-  \meta{date(s)} must take any of the following forms:
+  \meta{date(s)} must match any of the following:
   \begin{itemize}
     \item \meta{year}|-|\meta{month}|-|\meta{day(s)}
     \item \meta{month}|-|\meta{day(s)}
@@ -152,14 +152,14 @@ This section documents the commands provided by the \pkg{clockdate} package.
     \item \meta{blank}|-|\meta{year(s)}
   \end{itemize}
 
-  \meta{day(s)} must take any of the following forms:
+  \meta{day(s)} must match any of the following:
   \begin{itemize}
     \item a single day \meta{day}
     \item a day range \meta{day_1}|--|\meta{day_2}
     \item a comma-separated list where each item is a single day or a day range
   \end{itemize}
 
-  \meta{month(s)} must take any of the following forms:
+  \meta{month(s)} must match any of the following:
   \begin{itemize}
     \item a single month \meta{month}
     \item a month range \meta{month_1}|--|\meta{month_2}
@@ -167,7 +167,7 @@ This section documents the commands provided by the \pkg{clockdate} package.
     a comma-separated list where each item is a single month or a month range
   \end{itemize}
 
-  \meta{year(s)} must take any of the following forms:
+  \meta{year(s)} must match any of the following:
   \begin{itemize}
     \item a single year \meta{year}
     \item a year range \meta{year_1}|--|\meta{year_2}
@@ -676,13 +676,13 @@ This subsection documents the keys that modify the behavior of
   Choice key that sets the format in which the month is printed.
   |m| prints the month with the minimum number of digits.
   |mm| prints the two-digit month, adding a leading zero if necessary.
-  |mmm| prints the 3-letter month.
+  |mmm| prints the three-letter month.
   |mmmm| prints the month with the name of the month fully spelled out.
   |abbr| prints the abbreviated month.
   The initial value is |mmmm|.
 
-  By default, |abbr| prints the month in the same form as |mmmm|, except that
-  some months are abbreviated: Jan., Feb., Aug., Sept., Oct., Nov., Dec.
+  By default, |abbr| prints the month identically to |mmmm|, except that some
+  months are abbreviated: Jan., Feb., Aug., Sept., Oct., Nov., Dec.
   If \cs{calendardate} ends with a month that ends with a period, then the
   trailing month does not print an extra period if the next token after
   \cs{calendardate} is a period.
@@ -1405,7 +1405,7 @@ They are read-only and should not be modified directly.
     a comma-separated list where each item is a single clock or a clock range
   \end{itemize}
 
-  \meta{clock} takes any of the following forms:
+  \meta{clock} matches any of the following:
   \begin{itemize}
     \item \meta{hour}
     \item \meta{hour}|:|\meta{minute}
