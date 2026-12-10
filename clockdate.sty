@@ -7,7 +7,7 @@
 % Loading the package
 
 \NeedsTeXFormat{LaTeX2e}[2023-11-01]
-\ProvidesExplPackage{clockdate}{2026-12-05}{1.0.0}
+\ProvidesExplPackage{clockdate}{2026-12-10}{1.0.0}
   {Print the time of day and the calendar date}
 
 \msg_new:nnn { clockdate } { l3kernel }
@@ -1279,13 +1279,6 @@
       }
     \hook_disable_generic:n { cmd / date / after }
     \hook_disable_generic:n { cmd / Date / after }
-    \msg_set:nnn { clockdate } { clockdatesetup-misused }
-      {
-        '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ inside~
-        \iow_char:N \\ clock,~ \iow_char:N \\ calendardate,~
-        \iow_char:N \\ Calendardate,~ \iow_char:N \\ date,~ or~
-        \iow_char:N \\ Date~ \msg_line_context:.
-      }
   }
 
 \str_new:N \l_clockdate_clock_str
@@ -1557,9 +1550,8 @@
   { '\iow_char:N \\ #1'~ invalid~ in~ math~ mode~ \msg_line_context:. }
 \msg_new:nnn { clockdate } { clockdatesetup-misused }
   {
-    '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ inside~
-    \iow_char:N \\ clock,~ \iow_char:N \\ calendardate,~ or~
-    \iow_char:N \\ Calendardate~ \msg_line_context:.
+    '\iow_char:N \\ clockdatesetup'~ cannot~ be~ used~ in~
+    \iow_char:N \\ clock~ or~ \iow_char:N \\ calendardate~ \msg_line_context:.
   }
 \msg_new:nnn { clockdate } { load-invalid }
   {
