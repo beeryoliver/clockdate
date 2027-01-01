@@ -16,7 +16,7 @@
     , years-final-separator  = { ,~or~ }
   }
   \l_tmpa_tl
-\prop_put:NnV \l_clockdate_load_prop { or } \l_tmpa_tl
+\prop_put:NnV \l_clockdate_keys_load_prop { or } \l_tmpa_tl
 \ExplSyntaxOff
 
 
@@ -29,7 +29,7 @@ Print the time of day and the calendar date
 
 Oliver Beery
 
-Version 1.0.0\quad\date{2026-12-26}
+Version 1.0.0\quad\date{2026-12-31}
 
 \pdfbookmark[1]{Contents}{contents}
 \tableofcontents
@@ -1187,15 +1187,15 @@ This subsection documents the keys that modify the behavior of
   Meta key that sets all the \pkg{clockdate} keys to their initial values.
 \end{codedoc}
 
-\begin{codedoc}{load, \l_clockdate_load_prop}
+\begin{codedoc}{load, \l_clockdate_keys_load_prop}
   \begin{syntax}
     \key{load=\meta{string}}
   \end{syntax}
   The key \key{load} should be used to load precompiled \pkg{clockdate} keys.
-  \meta{string} must be a \meta{key} in \cs{l_clockdate_load_prop}.
-  The \meta{value} of each \meta{key} in \cs{l_clockdate_load_prop} should
+  \meta{string} must be a \meta{key} in \cs{l_clockdate_keys_load_prop}.
+  The \meta{value} of each \meta{key} in \cs{l_clockdate_keys_load_prop} should
   contain precompiled \pkg{clockdate} keys.
-  \cs{l_clockdate_load_prop} initially contains no entries.
+  \cs{l_clockdate_keys_load_prop} initially contains no entries.
   \begin{codedemo}
     \ExplSyntaxOn
     \keys_precompile:nnN { clockdate }
@@ -1210,7 +1210,7 @@ This subsection documents the keys that modify the behavior of
         , years-final-separator  = { ,~or~ }
       }
       \l_tmpa_tl
-    \prop_put:NnV \l_clockdate_load_prop { or } \l_tmpa_tl
+    \prop_put:NnV \l_clockdate_keys_load_prop { or } \l_tmpa_tl
     \ExplSyntaxOff
     \begin{multicols}{2}
       \clock{6,9:15}\\
@@ -1243,7 +1243,7 @@ This subsection documents the keys that modify the behavior of
       , order = MDY
     }
     \l_tmpa_tl
-  \prop_put:NnV \l_clockdate_load_prop { myformat } \l_tmpa_tl
+  \prop_put:NnV \l_clockdate_keys_load_prop { myformat } \l_tmpa_tl
   \ExplSyntaxOff
   \clock{6:30}\\
   \clock{15:15:05}\\
