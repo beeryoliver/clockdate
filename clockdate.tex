@@ -1189,12 +1189,13 @@ This subsection documents the keys that modify the behavior of
 
 \begin{codedoc}{load, \l_clockdate_keys_load_prop}
   \begin{syntax}
-    \key{load=\meta{string}}
+    \key{load=\meta{key}}
   \end{syntax}
-  The key \key{load} should be used to load precompiled \pkg{clockdate} keys.
-  \meta{string} must be a \meta{key} in \cs{l_clockdate_keys_load_prop}.
-  The \meta{value} of each \meta{key} in \cs{l_clockdate_keys_load_prop} should
-  contain precompiled \pkg{clockdate} keys.
+  Uses the \meta{value} corresponding to the \meta{key} in
+  \cs{l_clockdate_keys_load_prop}.
+  Issues an error if the \meta{key} is missing.
+  \cs{l_clockdate_keys_load_prop} should contain precompiled \pkg{clockdate}
+  keys.
   \cs{l_clockdate_keys_load_prop} initially contains no entries.
   \begin{codedemo}
     \ExplSyntaxOn
